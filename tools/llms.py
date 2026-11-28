@@ -79,7 +79,7 @@ def pages():
     """(section name, page path relative to the repo) in site order."""
     for section in parse_toc(ROOT / "toc.yml"):
         folder = section.get("href", "")
-        if not folder.startswith("docs"):
+        if not folder.startswith(("docs", "blog")):
             continue
         def walk(items, base):
             for item in items:
