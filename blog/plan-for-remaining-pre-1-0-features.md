@@ -1,23 +1,23 @@
 ---
 title: Plan for remaining pre-1.0 features
-description: How NiteFx 0.10.1 will add hosting under a path base, Vite import suffixes and SVG components, assets from object storage, and Subresource Integrity, and what comes after it on the way to 1.0.
+description: How NiteFx 0.11 will add hosting under a path base, Vite import suffixes and SVG components, assets from object storage, and Subresource Integrity, and what comes after it on the way to 1.0.
 ---
 
 # Plan for remaining pre-1.0 features
 
-<p class="lead">November 28, 2026. Three features planned for 0.9 did not ship: Subresource Integrity, <code>?raw</code> and <code>?url</code> imports, and hosting under a path base. All three now ship in 0.10.1, together with a fourth that makes one of them worth having: serving assets from object storage. This post is the plan, including the parts we have not settled yet.</p>
+<p class="lead">November 28, 2026. Three features planned for 0.9 did not ship: Subresource Integrity, <code>?raw</code> and <code>?url</code> imports, and hosting under a path base. All three now ship in 0.11, together with a fourth that makes one of them worth having: serving assets from object storage. This post is the plan, including the parts we have not settled yet.</p>
 
 ## The remaining work
 
 ```mermaid
 flowchart TB
-    subgraph R1["0.10.1: deploy anywhere, import more apps"]
+    subgraph R1["0.11: deploy anywhere, import more apps"]
         direction LR
         A1["Hosting under<br>a path base"] --> A2["?raw, ?url, ?inline<br>and SVG components"]
         A2 --> A3["assetBase and<br>nite assets push"]
         A3 --> A4["Subresource<br>Integrity"]
     end
-    subgraph R2["0.11: vulnerable packages"]
+    subgraph R2["0.12: vulnerable packages"]
         direction LR
         B1["nite audit"] ~~~ B2["overrides"]
     end
@@ -32,7 +32,7 @@ flowchart TB
     R1 --> R2 --> R3 --> R4
 ```
 
-Inside 0.10.1 the order matters. Path base changes the layout and URLs of the build output, `?url` reuses the asset URL mechanism path base needs, `assetBase` decides the final URLs, and integrity hashes are computed over the final files and keyed by those URLs. Built in that order, nothing gets redone. The [roadmap](../docs/roadmap.md) has the plans for 0.11 and 1.0.
+Inside 0.11 the order matters. Path base changes the layout and URLs of the build output, `?url` reuses the asset URL mechanism path base needs, `assetBase` decides the final URLs, and integrity hashes are computed over the final files and keyed by those URLs. Built in that order, nothing gets redone. The [roadmap](../docs/roadmap.md) has the plans for 0.12 and 1.0.
 
 | Feature | Why it matters |
 | --- | --- |
@@ -41,9 +41,9 @@ Inside 0.10.1 the order matters. Path base changes the layout and URLs of the bu
 | `assetBase` and `nite assets push` | Serving bundles from Amazon S3, Azure Blob Storage or Cloudflare R2 takes traffic off the app. |
 | Subresource Integrity | With assets on another origin, the hash in the page is what stops a tampered bundle from running. |
 
-### A note on the version number
+### A note on upgrading
 
-New features in a patch release are not new for NiteFx: 0.9.1 added .NET 11 support. Two changes in 0.10.1 are visible on upgrade, though. Every built file is renamed once by the new output layout, so browsers download every bundle again the first time. And the build manifest moves to version 2. Neither breaks an app that runs `nite build` when it publishes, which is how the templates work.
+This was first planned as 0.10.1, but a release with new features gets a new minor version, so it is 0.11.0, and `nite audit` and `overrides` move to 0.12. Two changes are visible on upgrade. Every built file is renamed once by the new output layout, so browsers download every bundle again the first time. And the build manifest moves to version 2. Neither breaks an app that runs `nite build` when it publishes, which is how the templates work.
 
 ## Hosting under a path base
 
@@ -130,7 +130,7 @@ A CDN in front of your whole site, such as Cloudflare's proxy or Azure Front Doo
 
 ## Subresource Integrity
 
-`nite build` will hash every JavaScript and CSS file, and every tag NiteFx writes will carry an `integrity` attribute, so the browser refuses a file that does not match. It will be on by default from 0.10.1, and we will look at that default again before 1.0.
+`nite build` will hash every JavaScript and CSS file, and every tag NiteFx writes will carry an `integrity` attribute, so the browser refuses a file that does not match. It will be on by default from 0.11, and we will look at that default again before 1.0.
 
 To be candid about the threat model: when bundles come from the app's own origin, integrity checks protect against very little, because whatever can rewrite a bundle on the way can usually rewrite the page that holds its hash. They matter once assets come from another origin, which is why `assetBase` ships first.
 
@@ -152,12 +152,12 @@ To be candid about the threat model: when bundles come from the app's own origin
 
 Two features wait until after 1.0:
 
-- **`staticAssets`**, for static site hosts such as Azure Static Web Apps, Cloudflare Pages, AWS Amplify and Firebase Hosting. They replace the whole site on every deploy and set headers in their own configuration files, so `nite build` would write `staticwebapp.config.json`, `_headers`, `firebase.json` headers or Amplify's custom headers, and keep the previous build's chunks available. The reload on a failed `import()` in 0.10.1 softens the problem in the meantime.
+- **`staticAssets`**, for static site hosts such as Azure Static Web Apps, Cloudflare Pages, AWS Amplify and Firebase Hosting. They replace the whole site on every deploy and set headers in their own configuration files, so `nite build` would write `staticwebapp.config.json`, `_headers`, `firebase.json` headers or Amplify's custom headers, and keep the previous build's chunks available. The reload on a failed `import()` in 0.11 softens the problem in the meantime.
 - **A test runner without Node**, an experiment: tests compiled by NiteFx and run in a real browser, reported through `dotnet test`. The [roadmap](../docs/roadmap.md#after-10-experiments) describes it. Vitest stays supported either way.
 
 ## Decisions so far
 
-- All four features ship in 0.10.1, in the order above. 0.11 stays `nite audit` and `overrides`.
+- All four features ship in 0.11, in the order above. `nite audit` and `overrides` move to 0.12.
 - `assetBase` targets S3, Azure Blob Storage and R2. Static site hosts come after 1.0, as `staticAssets`.
 - Subresource Integrity is on by default when it ships, and the default is reviewed before 1.0.
 - The `ReactComponent` export is always there for SVG imports.
