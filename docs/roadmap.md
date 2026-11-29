@@ -9,13 +9,14 @@ description: Where NiteFx is going next, in the order we plan to ship it.
 
 Released work is in the [changelog](changelog.md); what NiteFx deliberately does not do is in [Limits and non-goals](limits.md).
 
-## Still to come from 0.9
+## 0.10.1: deploy anywhere, import more apps
 
-These were planned for 0.9 and have not shipped yet. They close gaps in [Limits](limits.md) and continue the security work in 0.8.
+These were planned for 0.9 and did not ship then. The [plan for remaining pre-1.0 features](../blog/plan-for-remaining-pre-1-0-features.md) covers how each one works.
 
-- **Subresource integrity.** Production scripts and the import map carry `integrity` hashes, so a CDN or proxy that alters a bundle gets it refused by the browser. Pairs with the [Content Security Policy](reference/aspnet.md#content-security-policy) support in 0.8.
-- **`?raw` and `?url` imports**, and SVGs imported as React components, for code coming from Vite.
-- **Hosting under a path base.** URLs inside production JavaScript and CSS (lazy chunks, `url()` assets) work when the app is served from a subfolder such as `/shop`, not only from the site root.
+- **Hosting under a path base.** URLs inside production JavaScript and CSS (lazy chunks, `url()` assets) work when the app is served from a subfolder such as `/shop` or an IIS virtual application, not only from the site root. `import.meta.env.BASE_URL` follows the path base.
+- **`?raw`, `?url` and `?inline` imports**, and SVGs imported as React components (`?react`, and Create React App's `ReactComponent`), for code coming from Vite.
+- **Assets from object storage.** `assetBase` serves `/_nite/` from Amazon S3, Azure Blob Storage or Cloudflare R2, and `nite assets push` uploads the build with the right content types and caching.
+- **Subresource integrity**, on by default. Production scripts, stylesheets and the import map carry `integrity` hashes, so a CDN or proxy that alters a bundle gets it refused by the browser. Pairs with the [Content Security Policy](reference/aspnet.md#content-security-policy) support in 0.8.
 
 ## 0.11: knowing and fixing vulnerable packages
 
@@ -43,6 +44,7 @@ These were planned for 0.9 and have not shipped yet. They close gaps in [Limits]
 Ideas worth trying once 1.0 is out, with no promise that they ship.
 
 - **A NiteFx test runner, without Node.** Tests compiled by NiteFx itself, the same compiler as your app, and run in a real browser: a tab you open in development, or headless through Playwright for .NET in CI. It would follow Vitest's API (`describe`, `it`, `expect`, `vi.fn`) and use an existing `expect` library rather than a new framework, mock modules through the import map NiteFx already controls, and report through `dotnet test`, so JavaScript tests show up in Visual Studio's and Rider's Test Explorer next to your C# tests. Vitest stays supported either way.
+- **`staticAssets` for static site hosts.** Azure Static Web Apps, Cloudflare Pages, AWS Amplify and Firebase Hosting serve uploaded files and set headers in their own configuration. `nite build` would write that configuration (CORS and immutable caching for the hashed files) and keep the previous build's chunks available after a deploy.
 
 ## Not planned
 

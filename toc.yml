@@ -7,6 +7,9 @@
 - name: Reference
   href: docs/reference/
   topicHref: docs/reference/cli.md
+- name: Blog
+  href: blog/
+  topicHref: blog/index.md
 - name: API
   href: api/
   topicHref: api/index.md
