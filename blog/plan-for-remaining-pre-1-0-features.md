@@ -28,6 +28,7 @@ flowchart TB
     subgraph R4["After 1.0"]
         direction LR
         D1["staticAssets for<br>static site hosts"] ~~~ D2["Node-free test runner<br>(experiment)"]
+        D2 ~~~ D3["Request hooks on<br>the typed client"] ~~~ D4["Build and asset<br>pipeline plugins"]
     end
     R1 --> R2 --> R3 --> R4
 ```
@@ -150,10 +151,12 @@ To be candid about the threat model: when bundles come from the app's own origin
 
 ## After 1.0
 
-Two features wait until after 1.0:
+These wait until after 1.0:
 
 - **`staticAssets`**, for static site hosts such as Azure Static Web Apps, Cloudflare Pages, AWS Amplify and Firebase Hosting. They replace the whole site on every deploy and set headers in their own configuration files, so `nite build` would write `staticwebapp.config.json`, `_headers`, `firebase.json` headers or Amplify's custom headers, and keep the previous build's chunks available. The reload on a failed `import()` in 0.11 softens the problem in the meantime.
 - **A test runner without Node**, an experiment: tests compiled by NiteFx and run in a real browser, reported through `dotnet test`. The [roadmap](../docs/roadmap.md#after-10-experiments) describes it. Vitest stays supported either way.
+- **Request hooks on the typed client**, for auth headers, retries, logging and handling ProblemDetails errors in one place. 1.0's client will leave room for them.
+- **Plugins for the build and asset pipeline**, written in C# so NiteFx stays free of Node, starting with image optimization.
 
 ## Decisions so far
 

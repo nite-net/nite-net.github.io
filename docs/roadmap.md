@@ -34,7 +34,7 @@ These were planned for 0.9 and did not ship then. The [plan for remaining pre-1.
   // user is typed from the C# response; change the record and this stops compiling
   ```
 
-  The dev server runs inside your app, so it regenerates the client on startup and on every C# hot reload, without a build step. Request/response classes in the style of FastEndpoints (a request type, a response type and a validator per endpoint) map one-to-one onto the client.
+  The dev server runs inside your app, so it regenerates the client on startup and on every C# hot reload, without a build step. Request/response classes in the style of FastEndpoints (a request type, a response type and a validator per endpoint) map one-to-one onto the client. Its API leaves room for [request hooks](#after-10-experiments) to be added after 1.0 without a breaking change.
 - **Validation and errors in the client.** The constraints in the OpenAPI schemas (required fields, lengths, patterns, ranges) become [Zod](https://zod.dev) schemas, so forms can check input before sending it while the server stays the authority. Errors arrive as typed [ProblemDetails](https://www.rfc-editor.org/rfc/rfc9457), not thrown strings.
 - **Client config** gets the same treatment when its callback returns a named type.
 - **A stable API.** From 1.0, NiteFx follows semantic versioning for its whole public surface, not only `AddNite`, `UseNite`, `MapNiteSpa`, the tag helpers and `nite.json`.
@@ -45,6 +45,8 @@ Ideas worth trying once 1.0 is out, with no promise that they ship.
 
 - **A NiteFx test runner, without Node.** Tests compiled by NiteFx itself, the same compiler as your app, and run in a real browser: a tab you open in development, or headless through Playwright for .NET in CI. It would follow Vitest's API (`describe`, `it`, `expect`, `vi.fn`) and use an existing `expect` library rather than a new framework, mock modules through the import map NiteFx already controls, and report through `dotnet test`, so JavaScript tests show up in Visual Studio's and Rider's Test Explorer next to your C# tests. Vitest stays supported either way.
 - **`staticAssets` for static site hosts.** Azure Static Web Apps, Cloudflare Pages, AWS Amplify and Firebase Hosting serve uploaded files and set headers in their own configuration. `nite build` would write that configuration (CORS and immutable caching for the hashed files) and keep the previous build's chunks available after a deploy.
+- **Request hooks on the typed client.** Code that runs before each request and after each response, for adding auth or CSRF headers, retrying, logging, or turning a ProblemDetails error into a notification, without wrapping every call.
+- **Plugins for the build and asset pipeline.** Plugins written in C#, not JavaScript, so NiteFx still needs no Node, that hook into `nite build` and the dev server. Image optimization (resizing and modern formats) would be the first, built by us, with the plugin API drawn out of it.
 
 ## Not planned
 
