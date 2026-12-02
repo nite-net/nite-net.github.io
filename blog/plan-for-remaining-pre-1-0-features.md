@@ -156,7 +156,7 @@ These wait until after 1.0:
 - **`staticAssets`**, for static site hosts such as Azure Static Web Apps, Cloudflare Pages, AWS Amplify and Firebase Hosting. They replace the whole site on every deploy and set headers in their own configuration files, so `nite build` would write `staticwebapp.config.json`, `_headers`, `firebase.json` headers or Amplify's custom headers, and keep the previous build's chunks available. The reload on a failed `import()` in 0.11 softens the problem in the meantime.
 - **A test runner without Node**, an experiment: tests compiled by NiteFx and run in a real browser, reported through `dotnet test`. The [roadmap](../docs/roadmap.md#after-10-experiments) describes it. Vitest stays supported either way.
 - **Request hooks on the typed client**, for auth headers, retries, logging and handling ProblemDetails errors in one place. 1.0's client will leave room for them.
-- **Plugins for the build and asset pipeline**, written in C# so NiteFx stays free of Node, starting with image optimization.
+- **Plugins for the build and asset pipeline**, written in C# so NiteFx stays free of Node: asset transforms (file in, file out) and HTML transforms (rewriting the HTML NiteFx serves), starting with image optimization.
 
 ## Decisions so far
 

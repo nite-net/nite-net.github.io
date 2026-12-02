@@ -46,7 +46,11 @@ Ideas worth trying once 1.0 is out, with no promise that they ship.
 - **A NiteFx test runner, without Node.** Tests compiled by NiteFx itself, the same compiler as your app, and run in a real browser: a tab you open in development, or headless through Playwright for .NET in CI. It would follow Vitest's API (`describe`, `it`, `expect`, `vi.fn`) and use an existing `expect` library rather than a new framework, mock modules through the import map NiteFx already controls, and report through `dotnet test`, so JavaScript tests show up in Visual Studio's and Rider's Test Explorer next to your C# tests. Vitest stays supported either way.
 - **`staticAssets` for static site hosts.** Azure Static Web Apps, Cloudflare Pages, AWS Amplify and Firebase Hosting serve uploaded files and set headers in their own configuration. `nite build` would write that configuration (CORS and immutable caching for the hashed files) and keep the previous build's chunks available after a deploy.
 - **Request hooks on the typed client.** Code that runs before each request and after each response, for adding auth or CSRF headers, retrying, logging, or turning a ProblemDetails error into a notification, without wrapping every call.
-- **Plugins for the build and asset pipeline.** Plugins written in C#, not JavaScript, so NiteFx still needs no Node, that hook into `nite build` and the dev server. Image optimization (resizing and modern formats) would be the first, built by us, with the plugin API drawn out of it.
+- **Plugins for the build and asset pipeline.** Plugins written in C#, not JavaScript, so NiteFx still needs no Node, that hook into `nite build` and the dev server. Two kinds of hook:
+  - *Asset transforms* take a file in and give a file out: image optimization (resizing and modern formats), or a `.mmd` diagram rendered to SVG at build time.
+  - *HTML transforms* rewrite the HTML NiteFx serves: Mermaid code blocks turned into inline SVG, for example with [Mermaider](https://github.com/nullean/mermaider), or preload hints added. In an SPA the served HTML is mostly a shell and React renders the rest, so these reach only the shell and pre-rendered pages.
+
+  Image optimization would be the first, built by us, with the plugin API drawn out of it.
 
 ## Not planned
 
