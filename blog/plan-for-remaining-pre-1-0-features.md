@@ -7,6 +7,9 @@ description: How NiteFx 0.11 will add hosting under a path base, Vite import suf
 
 <p class="lead">November 28, 2026. Three features planned for 0.9 did not ship: Subresource Integrity, <code>?raw</code> and <code>?url</code> imports, and hosting under a path base. All three now ship in 0.11, together with a fourth that makes one of them worth having: serving assets from object storage. This post is the plan, including the parts we have not settled yet.</p>
 
+> [!NOTE]
+> Update, December 9, 2026: 0.11 shipped Fast Refresh work instead, so the four features below move to 0.12, and `nite audit` and `overrides` to 0.13. The [roadmap](../docs/roadmap.md) has the current order.
+
 ## The remaining work
 
 ```mermaid

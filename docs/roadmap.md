@@ -9,16 +9,16 @@ description: Where NiteFx is going next, in the order we plan to ship it.
 
 Released work is in the [changelog](changelog.md); what NiteFx deliberately does not do is in [Limits and non-goals](limits.md).
 
-## 0.11: deploy anywhere, import more apps
+## 0.12: deploy anywhere, import more apps
 
-These were planned for 0.9 and did not ship then. The [plan for remaining pre-1.0 features](../blog/plan-for-remaining-pre-1-0-features.md) covers how each one works.
+These were planned for 0.9, then for 0.11, which shipped Fast Refresh work instead. The [plan for remaining pre-1.0 features](../blog/plan-for-remaining-pre-1-0-features.md) covers how each one works.
 
 - **Hosting under a path base.** URLs inside production JavaScript and CSS (lazy chunks, `url()` assets) work when the app is served from a subfolder such as `/shop` or an IIS virtual application, not only from the site root. `import.meta.env.BASE_URL` follows the path base.
 - **`?raw`, `?url` and `?inline` imports**, and SVGs imported as React components (`?react`, and Create React App's `ReactComponent`), for code coming from Vite.
 - **Assets from object storage.** `assetBase` serves `/_nite/` from Amazon S3, Azure Blob Storage or Cloudflare R2, and `nite assets push` uploads the build with the right content types and caching.
 - **Subresource integrity**, on by default. Production scripts, stylesheets and the import map carry `integrity` hashes, so a CDN or proxy that alters a bundle gets it refused by the browser. Pairs with the [Content Security Policy](reference/aspnet.md#content-security-policy) support in 0.8.
 
-## 0.12: knowing and fixing vulnerable packages
+## 0.13: knowing and fixing vulnerable packages
 
 - **`nite audit`.** Checks every package in `nite.lock.json` against the npm advisory database and reports known vulnerabilities. `nite build` can fail on them above a severity you choose, so CI catches them.
 - **`overrides`.** Pin a dependency of a dependency to a patched version without waiting for every package above it to release one. These two ship together: a report you cannot act on is only half a feature.

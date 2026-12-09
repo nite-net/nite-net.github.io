@@ -15,6 +15,7 @@ description: Every setting in nite.json, with its type, default and effect.
   "renderer": "react",
   "jsxImportSource": "react",
   "fastRefresh": true,
+  "changeDelay": 60,
   "envPrefix": ["NITE_PUBLIC_"],
   "jsxInJs": false,
   "target": "es2022",
@@ -35,6 +36,9 @@ description: Every setting in nite.json, with its type, default and effect.
     "include": [],
     "coverage": null,
     "config": null
+  },
+  "experimental": {
+    "fastRefresh": false
   },
   "dependencies": {},
   "devDependencies": {}
@@ -84,6 +88,12 @@ The package that provides the automatic JSX runtime (`<source>/jsx-runtime`, and
 
 React Fast Refresh in development. It applies when `jsxImportSource` is `"react"` and `react` is in `dependencies`; NiteFx then installs `react-refresh` as an implicit dev dependency. Set to `false` to reload the page on component edits instead.
 
+### changeDelay
+
+`number`, default `60`
+
+How long, in milliseconds, the dev server waits after a source file last changed before it compiles it. Editors and tools often save in more than one write, and the wait makes such a save compile once. Most of the time from save to screen is this wait: with 60 the median is about 100 ms, and with 15 about 50 ms. Editors that save in one write work fine with a low value. If your editor or a tool writes a file in pieces further apart than the delay, the error overlay can flash for the half-written file until the rest arrives.
+
 ### jsxInJs
 
 `boolean`, default `false`
@@ -101,6 +111,23 @@ The esbuild target for production output, a comma-separated list of language ver
 `string`, default `"react"`
 
 The island renderer: `"react"`, or the path (relative to `clientRoot`) of a module that exports `mount(element, component, props)`. See [Custom renderers](../guides/renderers.md).
+
+## Experimental
+
+Settings under `experimental` turn on features that are still being tried out. Each is off by default, and each can change or go away in a minor release, outside the [semantic versioning promise](../roadmap.md).
+
+### experimental.fastRefresh
+
+`boolean`, default `false`
+
+Use a port of React's own Fast Refresh transform (`react-refresh/babel`) instead of the dev server's pattern-based one. It runs on esbuild's output with the JavaScript parser NiteFx already ships, so it needs no Node.js and adds no measurable time to a save. Compared with the default it:
+
+- keeps state in components wrapped in your own higher-order components, which the default remounts;
+- signs custom hooks, in `.ts` and `.js` files as well as `.tsx`, so a custom hook that changes the hooks it calls remounts the components using it, where the default reloads the page with errors;
+- remounts a component when a `useState` initial value changes, as Vite does;
+- honors a `// @refresh reset` comment, which remounts the file's components on every edit.
+
+It applies only when [`fastRefresh`](#fastrefresh) is on. If it cannot parse a module, that module falls back to the default transform. See [How Fast Refresh decides](../guides/hot-reload.md#how-fast-refresh-decides).
 
 ## Environment
 

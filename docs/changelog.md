@@ -7,6 +7,18 @@ description: Notable changes in each version of NiteFx.
 
 <p class="lead">Notable changes, newest first. NiteFx follows semantic versioning; while it is below 1.0, minor versions may change APIs outside the documented surface.</p>
 
+## 0.11.0
+
+### Added
+
+- **Experimental: React's own Fast Refresh transform.** `"experimental": { "fastRefresh": true }` in `nite.json` replaces the dev server's pattern-based component detection with a port of `react-refresh/babel`, run on esbuild's output with the JavaScript parser NiteFx already ships. It finds components the way React's transform does, so custom higher-order components keep their state, and it signs custom hooks too, in `.ts` and `.js` files as well as `.tsx`: a custom hook that changes its hooks remounts the components using it, where the page used to reload with errors. Changing a `useState` initial value now remounts, as in Vite, and `// @refresh reset` is honored. In our bench of 17 edit scenarios it gets all 17 right, against 12 for the current engine and 15 for Vite 8 with `@vitejs/plugin-react` 6, at the same speed and memory. Off by default while it is experimental. ([Experimental settings](reference/nite-json.md#experimentalfastrefresh))
+
+- **`changeDelay`.** How long, in milliseconds, the dev server waits after a source file changes before compiling it, so a save written in several steps compiles once. The default stays 60. Editors that save in one write work well much lower, and 15 halves the median time from save to screen. ([changeDelay](reference/nite-json.md#changedelay))
+
+### Fixed
+
+- **A save no longer occasionally reloads the page.** Editors save by emptying a file and then writing it. When the machine was busy and the gap between the two was longer than the change delay, the dev server compiled the empty file, its importers failed to link ("does not provide an export named 'default'"), and the page reloaded. A file that reads as empty is now given up to 100 ms to be written, as Vite does.
+
 ## 0.10.0
 
 ### Added
