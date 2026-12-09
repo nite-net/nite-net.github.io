@@ -60,8 +60,10 @@ Things that keep a module from being a boundary, so edits to it propagate furthe
 
 Keep components in their own modules and Fast Refresh does the right thing.
 
+With [`experimental.fastRefresh`](../reference/nite-json.md#experimentalfastrefresh), NiteFx uses a port of React's own refresh transform, which also recognizes your own higher-order components and signs custom hooks, so the second point applies only to class components.
+
 > [!NOTE]
-> Hook signatures cover a component's own hook calls. If a *custom* hook changes the order of hooks it calls internally, the next render may warn about hook order; save again or reload.
+> Hook signatures cover a component's own hook calls. If a *custom* hook changes the order of hooks it calls internally, the next render may warn about hook order; save again or reload. With `experimental.fastRefresh`, custom hooks are signed too, and the components using one remount instead.
 
 ## C# changes
 
