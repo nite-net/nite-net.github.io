@@ -92,11 +92,13 @@ Use client config for what the page needs to start: settings, who the user is, f
 | `import.meta.env.MODE` | `"development"` | `"production"` |
 | `import.meta.env.DEV` | `true` | `false` |
 | `import.meta.env.PROD` | `false` | `true` |
-| `import.meta.env.BASE_URL` | `"/"` | `"/"` |
+| `import.meta.env.BASE_URL` | The path base: `"/"`, or `"/shop/"` | The same |
 | `import.meta.env.SSR` | `false` | `false` |
 | `process.env.NODE_ENV` | `"development"` | `"production"` |
 
-These match Vite, so code and libraries written for Vite work unchanged. Public variables are also available as `process.env.NAME`, the Create React App convention, and `process.env.PUBLIC_URL` is `""` when the `REACT_APP_` prefix is in use.
+These match Vite, so code and libraries written for Vite work unchanged. Public variables are also available as `process.env.NAME`, the Create React App convention, and `process.env.PUBLIC_URL` is the path base without its trailing slash (`""` at the site root, `"/shop"` under `/shop`) when the `REACT_APP_` prefix is in use.
+
+Unlike the other values, `BASE_URL` and `PUBLIC_URL` are not fixed when code is compiled. They come from where the page is served at run time, so one build works under any [path base](../reference/aspnet.md#hosting-under-a-path-base). Reading `import.meta.env` as a whole object (`const env = import.meta.env`) gives `BASE_URL: "/"`; read `import.meta.env.BASE_URL` directly.
 
 ## Files and precedence
 

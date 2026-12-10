@@ -116,7 +116,13 @@ For full control, <xref:Nite.Assets.INiteAssets> returns any page as it should b
 
 ## Hosting under a path base
 
-When the app runs under a path base (`app.UsePathBase("/shop")`, or a reverse proxy that sets one), `MapNiteSpa` adds the path base to the URLs in the page it serves, and the dev server works under it. Production URLs inside JavaScript and CSS (dynamic imports, `url()` assets) are root-relative to `/_nite/`; see [Limits](../limits.md).
+The same build runs at the site root or under a path base (`app.UsePathBase("/shop")`, an IIS virtual application, or a reverse proxy that forwards a prefix), in development and production. Give your router the base from `import.meta.env.BASE_URL`, which is the path base with a trailing slash:
+
+```tsx
+<BrowserRouter basename={import.meta.env.BASE_URL}>
+```
+
+Root-relative links in `index.html` (`<link rel="icon" href="/favicon.ico">`) get the path base too. See [Hosting under a path base](../reference/aspnet.md#hosting-under-a-path-base) for the details.
 
 ## Using another framework
 

@@ -40,10 +40,6 @@ description: What NiteFx deliberately does not do, and what it does not do yet.
 - **No `css.modules` options** such as `localsConvention`.
 - **Relative `url()`s inside Sass partials** are not rebased to the partial's folder.
 
-## Hosting
-
-- **Production asset URLs assume the site root.** Bundles and chunks load from `/_nite/...`. HTML from `MapNiteSpa` and the tag helpers include the request's path base, but URLs inside JavaScript and CSS (lazy chunks, `url()` assets) do not, so hosting under a subfolder (`/shop`) does not fully work yet.
-
 ## Platform
 
 - **.NET 10 or .NET 11.** The `nite` tool ships builds for both. The `Nite` package targets ASP.NET Core 10, which apps on .NET 11 use as is.

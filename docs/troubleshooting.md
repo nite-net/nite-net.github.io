@@ -107,7 +107,7 @@ The build runs `nite build` with the `nite` tool on the `PATH`. Install the tool
 
 ### Assets 404 when the app runs under a path base
 
-Production URLs inside JavaScript and CSS assume the site root. See [Limits](limits.md#hosting).
+NiteFx takes the path base from `Request.PathBase`, so it must be set before `UseNite()`: call `app.UsePathBase("/shop")` first, or, behind a proxy that strips the prefix, forward it with `X-Forwarded-Prefix` and `UseForwardedHeaders`. A build from NiteFx 0.11 or earlier has the site root baked in; rebuild with 0.12 or later. Code that writes `/_nite/` or other root-relative URLs itself needs `import.meta.env.BASE_URL` in front. See [Hosting under a path base](reference/aspnet.md#hosting-under-a-path-base).
 
 ## Still stuck?
 
