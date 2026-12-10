@@ -13,6 +13,18 @@ A storefront and a back office are often separate apps: different teams, differe
 
 Before 0.12, a NiteFx app in that position had a problem: its HTML followed the path base, but the URLs inside its JavaScript and CSS pointed at `/_nite/...` on the site root, where nothing answers. Now they don't.
 
+## Path base or several SPAs?
+
+NiteFx could already serve several React apps from one ASP.NET Core app, each under its own path: `MapNiteSpa("login/index.html", path: "/login")` next to `MapNiteSpa()`, as [`samples/Nite.Identity`](https://github.com/nite-net/nite/tree/main/samples/Nite.Identity) does. So why do this sample's apps need a path base at all?
+
+Because the prefix belongs to someone else. With `MapNiteSpa(path: ...)` the prefix belongs to the app: one project, one build, one deployment, and `/login` is a route it owns. Only that route moves. `/_nite/`, the API and `BASE_URL` stay at the root, so the login app's router gets its `basename` written out.
+
+Here the prefix belongs to the host. Shop and Admin are separate deployments, and it is the gateway that decides one lives at `/shop` and the other at `/admin`. Everything each app serves has to move with it: pages, `/_nite/`, the API, redirects. That is the path base, and `BASE_URL` follows it without anything written out or rebuilt.
+
+It is tempting to think the Admin route's `PathRemovePrefix` makes that unnecessary, since the app then sees plain `/api/orders`. But stripping only fixes the requests coming in. The responses going out still say `/_nite/main-X.js`, `/favicon.png`, a router rooted at `/`, redirects and cookies for `/`, and the browser sends all of those to the gateway's root, where no app lives. The app has to know its public prefix, so the gateway tells it in `X-Forwarded-Prefix`.
+
+The two can be combined, `UsePathBase("/main/app")` with a login page at `/login` in the same app, and it works, but every page ends up with two addresses: `UsePathBase` only removes the prefix when it is there, so the main app also answers at `/` and the login page also at `/main/app/login`. The [reference](../docs/reference/aspnet.md#path-base-or-mapnitespa) has the details. The short version: if the app owns the path, use `MapNiteSpa`; if the host does, use the path base.
+
 ## The layout
 
 ```mermaid
