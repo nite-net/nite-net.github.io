@@ -122,7 +122,7 @@ The same build runs at the site root or under a path base (`app.UsePathBase("/sh
 <BrowserRouter basename={import.meta.env.BASE_URL}>
 ```
 
-Root-relative links in `index.html` (`<link rel="icon" href="/favicon.ico">`) get the path base too. See [Hosting under a path base](../reference/aspnet.md#hosting-under-a-path-base) for the details.
+Root-relative links in `index.html` (`<link rel="icon" href="/favicon.ico">`) get the path base too. See [Hosting under a path base](../reference/aspnet.md#hosting-under-a-path-base) for the details. Not sure whether you need a path base or [more than one page](#more-than-one-page) at different paths? See [Path base or MapNiteSpa?](../reference/aspnet.md#path-base-or-mapnitespa)
 
 ## Using another framework
 

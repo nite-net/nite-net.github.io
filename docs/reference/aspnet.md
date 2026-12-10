@@ -115,9 +115,13 @@ An app can be served from a subfolder: `https://example.com/shop/`, an IIS virtu
 var app = builder.Build();
 app.UsePathBase("/shop");
 app.UseNite();
-app.UseStaticFiles();
+app.UseRouting();
+app.MapStaticAssets();
+app.MapGet("/api/products", ...);
 app.MapNiteSpa();
 ```
+
+Call `UseRouting()` after `UsePathBase()`. A `WebApplication` otherwise runs routing at the start of the pipeline, before the path base is taken off, so `/shop/api/products` matches no endpoint and your API answers 404 while the pages still load.
 
 - **IIS** sets the path base of a virtual application by itself; there is nothing to add.
 - **A reverse proxy that strips the prefix** (it receives `/shop/cart` and forwards `/cart`) can send it in `X-Forwarded-Prefix`, which `UseForwardedHeaders` turns into the path base. Allow only your proxy to set it:
@@ -131,7 +135,10 @@ app.MapNiteSpa();
   // ...
   app.UseForwardedHeaders();
   app.UseNite();
+  app.UseRouting();
   ```
+
+  Proxies that add an `X-Forwarded-Prefix` of their own may need it turned off first. YARP, for one, sends its own path base, which is empty, and so removes the header; see [`samples/Nite.PathBase`](https://github.com/nite-net/nite/tree/main/samples/Nite.PathBase) for a working configuration.
 - **A proxy that keeps the prefix** (it forwards `/shop/cart` as is) needs `app.UsePathBase("/shop")`, as above.
 
 What follows the path base:
@@ -145,7 +152,28 @@ What follows the path base:
   <BrowserRouter basename={import.meta.env.BASE_URL}>
   ```
 
+[`samples/Nite.PathBase`](https://github.com/nite-net/nite/tree/main/samples/Nite.PathBase) runs two apps behind one reverse proxy, one each way, and [Two React apps on one host](../../blog/two-apps-one-host.md) walks through it.
+
 Code that writes root-relative URLs itself, such as `fetch("/api/todos")`, is yours to prefix: ``fetch(`${import.meta.env.BASE_URL}api/todos`)``.
+
+## Path base or MapNiteSpa?
+
+Both put a React app under a path such as `/main/app`, but they answer different questions: does the prefix belong to the app, or to the host the app is mounted on?
+
+**The prefix belongs to the app: use `MapNiteSpa(path: ...)`.** One app, one build and one deployment serve several pages at routes the app owns, such as a login page at `/login` and the main app at `/main/app`:
+
+```csharp
+app.MapNiteSpa("login/index.html", path: "/login");
+app.MapNiteSpa(path: "/main/app");
+```
+
+Only those routes move. `/_nite/`, your API endpoints and `import.meta.env.BASE_URL` stay at the site root, so `BASE_URL` is `/` and each app's router needs its base written out: `<BrowserRouter basename="/main/app">`. The apps share chunks, so a second one costs only its own code. See [More than one page](../guides/single-page-apps.md#more-than-one-page).
+
+**The prefix belongs to the host: use a path base.** Something outside the app (an IIS virtual application, a reverse proxy, a load balancer) mounts the whole app under `/shop`, usually because other apps or servers share the host. Then everything the app serves moves together: pages, `/_nite/`, API endpoints and redirects. `BASE_URL` follows on its own, so the same build runs at `/` and at `/shop` with nothing written out. See [Hosting under a path base](#hosting-under-a-path-base).
+
+A proxy that strips the prefix does not remove the need for a path base. Stripping fixes the requests coming in: the app receives `/api/orders` rather than `/shop/api/orders`. It does nothing for the URLs going out. The page still links `/_nite/main-X.js` and `/favicon.ico`, the router still thinks it is at `/`, and redirects and cookie paths still point at the root, where the browser reaches the proxy and not your app. So the app has to learn its public prefix, which is what `X-Forwarded-Prefix` and `UseForwardedHeaders` are for.
+
+**Combining them works, but gives every page two addresses.** `UsePathBase("/main/app")` takes the prefix off when a request has it and lets other requests through unchanged. With `UsePathBase("/main/app")`, `MapNiteSpa("login/index.html", path: "/login")` and `MapNiteSpa()`, the main app answers at `/main/app/` and also at `/`, the login page answers at `/login` and also at `/main/app/login`, and every endpoint answers with and without the prefix. Each page works at either address (`BASE_URL` matches the one it was loaded from), but it is rarely what you want. Combine them only when the host mounts the app under a prefix and you also want routes outside it, and then route only the addresses you mean to use to the app.
 
 ## Content Security Policy
 
