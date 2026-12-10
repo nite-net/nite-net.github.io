@@ -22,13 +22,13 @@ These were planned for 0.9, then for 0.11, which shipped Fast Refresh work inste
 
 - **Subresource integrity**, on by default. Production scripts, stylesheets and the import map carry `integrity` hashes, so a CDN or proxy that alters a bundle gets it refused by the browser. Pairs with the [Content Security Policy](reference/aspnet.md#content-security-policy) support in 0.8.
 
-### 0.12.2: assets from object storage
-
-- **Assets from object storage.** `assetBase` serves `/_nite/` from Amazon S3, Azure Blob Storage or Cloudflare R2, and `nite assets push` uploads the build with the right content types and caching.
-
-### 0.12.3: import more apps
+### 0.12.2: import more apps
 
 - **`?raw`, `?url` and `?inline` imports**, and SVGs imported as React components (`?react`, and Create React App's `ReactComponent`), for code coming from Vite.
+
+### 0.12.3: assets from object storage
+
+- **Assets from object storage.** `assetBase` serves `/_nite/` from Amazon S3, Azure Blob Storage or Cloudflare R2, and `nite assets push` uploads the build with the right content types and caching.
 
 ## 0.13: knowing and fixing vulnerable packages
 
