@@ -115,9 +115,13 @@ An app can be served from a subfolder: `https://example.com/shop/`, an IIS virtu
 var app = builder.Build();
 app.UsePathBase("/shop");
 app.UseNite();
-app.UseStaticFiles();
+app.UseRouting();
+app.MapStaticAssets();
+app.MapGet("/api/products", ...);
 app.MapNiteSpa();
 ```
+
+Call `UseRouting()` after `UsePathBase()`. A `WebApplication` otherwise runs routing at the start of the pipeline, before the path base is taken off, so `/shop/api/products` matches no endpoint and your API answers 404 while the pages still load.
 
 - **IIS** sets the path base of a virtual application by itself; there is nothing to add.
 - **A reverse proxy that strips the prefix** (it receives `/shop/cart` and forwards `/cart`) can send it in `X-Forwarded-Prefix`, which `UseForwardedHeaders` turns into the path base. Allow only your proxy to set it:
@@ -131,7 +135,10 @@ app.MapNiteSpa();
   // ...
   app.UseForwardedHeaders();
   app.UseNite();
+  app.UseRouting();
   ```
+
+  Proxies that add an `X-Forwarded-Prefix` of their own may need it turned off first. YARP, for one, sends its own path base, which is empty, and so removes the header; see [`samples/Nite.PathBase`](https://github.com/nite-net/nite/tree/main/samples/Nite.PathBase) for a working configuration.
 - **A proxy that keeps the prefix** (it forwards `/shop/cart` as is) needs `app.UsePathBase("/shop")`, as above.
 
 What follows the path base:
@@ -144,6 +151,8 @@ What follows the path base:
   ```tsx
   <BrowserRouter basename={import.meta.env.BASE_URL}>
   ```
+
+[`samples/Nite.PathBase`](https://github.com/nite-net/nite/tree/main/samples/Nite.PathBase) runs two apps behind one reverse proxy, one each way, and [Two React apps on one host](../../blog/two-apps-one-host.md) walks through it.
 
 Code that writes root-relative URLs itself, such as `fetch("/api/todos")`, is yours to prefix: ``fetch(`${import.meta.env.BASE_URL}api/todos`)``.
 

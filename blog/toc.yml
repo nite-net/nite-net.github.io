@@ -1,4 +1,6 @@
 - name: Blog
   href: index.md
+- name: Two React apps on one host, under /shop and /admin
+  href: two-apps-one-host.md
 - name: Plan for remaining pre-1.0 features
   href: plan-for-remaining-pre-1-0-features.md
