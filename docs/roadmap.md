@@ -11,12 +11,24 @@ Released work is in the [changelog](changelog.md); what NiteFx deliberately does
 
 ## 0.12: deploy anywhere, import more apps
 
-These were planned for 0.9, then for 0.11, which shipped Fast Refresh work instead. The [plan for remaining pre-1.0 features](../blog/plan-for-remaining-pre-1-0-features.md) covers how each one works.
+These were planned for 0.9, then for 0.11, which shipped Fast Refresh work instead. They now ship one at a time, each as its own release, so the first is out as soon as it is ready. The [plan for remaining pre-1.0 features](../blog/plan-for-remaining-pre-1-0-features.md) covers how each one works.
 
-- **Hosting under a path base.** URLs inside production JavaScript and CSS (lazy chunks, `url()` assets) work when the app is served from a subfolder such as `/shop` or an IIS virtual application, not only from the site root. `import.meta.env.BASE_URL` follows the path base.
-- **`?raw`, `?url` and `?inline` imports**, and SVGs imported as React components (`?react`, and Create React App's `ReactComponent`), for code coming from Vite.
-- **Assets from object storage.** `assetBase` serves `/_nite/` from Amazon S3, Azure Blob Storage or Cloudflare R2, and `nite assets push` uploads the build with the right content types and caching.
+### 0.12.0: hosting under a base path
+
+- **One build, any base path.** URLs inside production JavaScript and CSS (lazy chunks, `url()` assets, images imported from code) work when the app is served from a subfolder such as `/shop`, behind a reverse proxy that forwards a path prefix, or as an IIS virtual application, not only from the site root. The build no longer bakes in where it is hosted, so the same output runs at `/` and at `/shop` without rebuilding.
+- **`import.meta.env.BASE_URL` follows the path base**, so an imported Vite app that passes it to React Router's `basename` works unchanged.
+
+### 0.12.1: Subresource Integrity
+
 - **Subresource integrity**, on by default. Production scripts, stylesheets and the import map carry `integrity` hashes, so a CDN or proxy that alters a bundle gets it refused by the browser. Pairs with the [Content Security Policy](reference/aspnet.md#content-security-policy) support in 0.8.
+
+### 0.12.2: assets from object storage
+
+- **Assets from object storage.** `assetBase` serves `/_nite/` from Amazon S3, Azure Blob Storage or Cloudflare R2, and `nite assets push` uploads the build with the right content types and caching.
+
+### 0.12.3: import more apps
+
+- **`?raw`, `?url` and `?inline` imports**, and SVGs imported as React components (`?react`, and Create React App's `ReactComponent`), for code coming from Vite.
 
 ## 0.13: knowing and fixing vulnerable packages
 
