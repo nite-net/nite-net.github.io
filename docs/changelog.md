@@ -7,6 +7,22 @@ description: Notable changes in each version of NiteFx.
 
 <p class="lead">Notable changes, newest first. NiteFx follows semantic versioning; while it is below 1.0, minor versions may change APIs outside the documented surface.</p>
 
+## 0.12.0
+
+### Added
+
+- **Hosting under a path base.** One build now works at the site root and under any path base: a subfolder such as `/shop`, an IIS virtual application, or a reverse proxy that forwards a prefix. Production bundles no longer have `/_nite/` baked in: lazy chunks and `url()`s in stylesheets are relative to the file that loads them, and images and fonts imported from code resolve from the script's own location, as in Vite. Root-relative `src` and `href` links in HTML entries, such as `/favicon.ico`, get the path base too. Set the path base with `UsePathBase`, IIS or `X-Forwarded-Prefix`; there is nothing to configure in `nite.json`. ([Hosting under a path base](reference/aspnet.md#hosting-under-a-path-base))
+
+- **`import.meta.env.BASE_URL` is the path base** (`"/shop/"`), found at run time, so an app that passes it to React Router's `basename` works under a subfolder unchanged. Create React App's `process.env.PUBLIC_URL` follows it too (`"/shop"`). ([Built-in values](guides/environment.md#built-in-values))
+
+### Changed
+
+- **Every built file is renamed once.** All scripts and stylesheets now sit at the top of `wwwroot/_nite/` (the `chunks/` folder is gone, and an entry such as `admin/app.ts` builds to `admin-app-[hash].js`). Browsers download every bundle again after the upgrade, once. Nothing changes for apps that run `nite build` on publish, which is how the templates work.
+
+### Fixed
+
+- **`url()` in stylesheets in development.** Images and fonts referenced from CSS pointed at `/_nite/_nite/src/…` and failed to load in development, at the site root as well as under a path base.
+
 ## 0.11.0
 
 ### Added

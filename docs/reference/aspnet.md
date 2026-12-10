@@ -71,7 +71,7 @@ Serves an HTML entry from the client root for `/` and, as a fallback, for any ot
 | `apiPrefix` | Requests under this path never fall back: a mistyped API call gets a 404 instead of a page of HTML. `null` disables the check. |
 | `path` | Serve the page only under this path: `"/login"` answers `/login` and `/login/…`. Map several apps this way, plus one without a path for everything else; the more specific path wins. See [More than one page](../guides/single-page-apps.md#more-than-one-page). |
 
-In development the page is read from source on every request, with NiteFx's head (import map, dev client, Fast Refresh runtime) injected. In production it is the built copy from `wwwroot/_nite`, with the request's path base added to its URLs. When `NiteOptions.ClientConfig` is set, its values are added at the top of `<head>`. Pages are sent with `Cache-Control: no-cache`, or `private, no-store` when they carry client config, which may differ per user and should not outlive the visit in the browser's cache either.
+In development the page is read from source on every request, with NiteFx's head (import map, dev client, Fast Refresh runtime) injected. In production it is the built copy from `wwwroot/_nite`. In both, the request's path base is added to its root-relative URLs (see [Hosting under a path base](#hosting-under-a-path-base)). When `NiteOptions.ClientConfig` is set, its values are added at the top of `<head>`. Pages are sent with `Cache-Control: no-cache`, or `private, no-store` when they carry client config, which may differ per user and should not outlive the visit in the browser's cache either.
 
 It returns the fallback endpoint's convention builder, so endpoint conventions apply:
 
@@ -106,6 +106,46 @@ html.Append(head.ToHtml());
 ```
 
 `ToHtml(nonce)` adds a Content Security Policy nonce to each script it writes; `<nite-head />` passes `NiteOptions.CspNonce` itself.
+
+## Hosting under a path base
+
+An app can be served from a subfolder: `https://example.com/shop/`, an IIS virtual application, or behind a reverse proxy that routes `/shop` to it. One build works at the site root and under any path base, with nothing to set in `nite.json` and no rebuild per deployment. NiteFx reads ASP.NET Core's `Request.PathBase`, so set it before `UseNite()`:
+
+```csharp
+var app = builder.Build();
+app.UsePathBase("/shop");
+app.UseNite();
+app.UseStaticFiles();
+app.MapNiteSpa();
+```
+
+- **IIS** sets the path base of a virtual application by itself; there is nothing to add.
+- **A reverse proxy that strips the prefix** (it receives `/shop/cart` and forwards `/cart`) can send it in `X-Forwarded-Prefix`, which `UseForwardedHeaders` turns into the path base. Allow only your proxy to set it:
+
+  ```csharp
+  builder.Services.Configure<ForwardedHeadersOptions>(options =>
+  {
+      options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto | ForwardedHeaders.XForwardedPrefix;
+      options.KnownProxies.Add(IPAddress.Parse("10.0.0.5"));
+  });
+  // ...
+  app.UseForwardedHeaders();
+  app.UseNite();
+  ```
+- **A proxy that keeps the prefix** (it forwards `/shop/cart` as is) needs `app.UsePathBase("/shop")`, as above.
+
+What follows the path base:
+
+- Script, stylesheet and preload tags from `MapNiteSpa` and the tag helpers, in development and production.
+- Root-relative `src` and `href` links in an HTML entry: `<link rel="icon" href="/favicon.ico">` is served as `/shop/favicon.ico`. Links that already start with the path base are left alone.
+- Everything inside the production bundles. Lazy chunks and `url()`s in stylesheets are relative to the file that loads them, and an image imported from code (`import logo from "./logo.svg"`) becomes an absolute URL resolved from the script's own location, as in Vite.
+- `import.meta.env.BASE_URL`, which is the path base with a trailing slash (`"/shop/"`), and Create React App's `process.env.PUBLIC_URL` (`"/shop"`). Pass it to your router:
+
+  ```tsx
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
+  ```
+
+Code that writes root-relative URLs itself, such as `fetch("/api/todos")`, is yours to prefix: ``fetch(`${import.meta.env.BASE_URL}api/todos`)``.
 
 ## Content Security Policy
 

@@ -113,7 +113,7 @@ Add `node_modules/`, `.nite/`, `bin/`, `obj/` and `wwwroot/_nite/` to `.dockerig
 
 ## Path base and subfolders
 
-Production URLs are root-relative under `/_nite/`. `MapNiteSpa` adds the request's path base to the URLs in the page it serves, and the tag helpers do the same, but URLs inside JavaScript and CSS (lazy-loaded chunks, `url()` assets) assume the app is at the site root. Hosting under a subfolder (`/shop`) is therefore limited for now; see [Limits](../limits.md).
+One build works at the site root and under any path base, so the same output can be deployed to `/`, to `/shop` and to an IIS virtual application without rebuilding. See [Hosting under a path base](../reference/aspnet.md#hosting-under-a-path-base).
 
 ## Turning the build step off
 
