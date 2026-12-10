@@ -1,11 +1,22 @@
 ---
 title: Contributing
-description: Build NiteFx from source, run its tests, and contribute to NiteFx or to this documentation.
+description: How to send ideas and bug reports for NiteFx, and how to build it from source and run its tests.
 ---
 
 # Contributing
 
-<p class="lead">NiteFx is developed on GitHub at <a href="https://github.com/nite-net/nite">nite-net/nite</a>. Bug reports, documentation fixes and pull requests are welcome.</p>
+> [!IMPORTANT]
+> We do not accept pull requests, for NiteFx or for this documentation. Instead, we welcome bug reports and ideas: new features, improvements to existing ones, and fixes to the docs, written as a description or as a prompt. Send them as a [GitHub issue](https://github.com/nite-net/nite/issues). See [Ideas and bug reports](#ideas-and-bug-reports).
+
+<p class="lead">NiteFx is developed on GitHub at <a href="https://github.com/nite-net/nite">nite-net/nite</a>. The rest of this page covers what a good report looks like, and how to build NiteFx from source to try an idea or reproduce a bug.</p>
+
+## Ideas and bug reports
+
+Everything goes through [issues](https://github.com/nite-net/nite/issues), including changes to this documentation.
+
+- **A bug report:** include `nite version`, the command or request that fails, and the output with `--verbose` (or `Nite` logging at `Debug`). A small project that shows the problem helps most.
+- **A new feature or an improvement:** say what you are trying to do and what gets in the way, before how you would solve it. A comment on an existing issue counts too, and is how the [roadmap](roadmap.md) gets reordered.
+- **A prompt:** if you have worked out a change with a coding agent, the prompt that describes it is welcome in place of a patch. Say what it should change and how you would check that it worked.
 
 ## Building from source
 
@@ -70,16 +81,9 @@ Publishing needs two things set up once:
 
 Re-running a release that half-failed is safe: packages already on nuget.org are skipped. A tag that is not a version (`v1`, `vnext`) fails the build before anything is packed.
 
-## Pull requests
-
-- Keep changes focused, and include tests for behavior changes.
-- Match the style of the surrounding code: comments explain why, not what.
-- For a new feature, an issue first is a good idea, so the design can be agreed before the code.
-- Update the [README](https://github.com/nite-net/nite/blob/main/README.md) and this documentation when behavior changes.
-
 ## This documentation
 
-The site is built with [DocFX](https://dotnet.github.io/docfx/) from [nite-net/nite-net.github.io](https://github.com/nite-net/nite-net.github.io). Every page has an "Edit this page" link. To preview locally:
+The site is built with [DocFX](https://dotnet.github.io/docfx/) from [nite-net/nite-net.github.io](https://github.com/nite-net/nite-net.github.io). To report a mistake or a gap, open an [issue](https://github.com/nite-net/nite/issues). To preview the site locally:
 
 ```bash
 git clone https://github.com/nite-net/nite-net.github.io
@@ -87,8 +91,8 @@ cd nite-net.github.io
 ./build.sh serve           # builds the API reference from a nite checkout, then serves the site
 ```
 
-Pages are Markdown with [DocFX extensions](https://dotnet.github.io/docfx/docs/markdown.html) (alerts such as `> [!NOTE]`, tabs, cross-references to API types with `<xref:Nite.NiteOptions>`). The API reference is generated from the XML documentation comments in the NiteFx source, so improving a `/// <summary>` improves the docs too.
+Pages are Markdown with [DocFX extensions](https://dotnet.github.io/docfx/docs/markdown.html) (alerts such as `> [!NOTE]`, tabs, cross-references to API types with `<xref:Nite.NiteOptions>`). The API reference is generated from the XML documentation comments in the NiteFx source, so a mistake there is a NiteFx issue like any other.
 
 ## License
 
-NiteFx is licensed under the [Apache License 2.0](https://github.com/nite-net/nite/blob/main/LICENSE). By contributing, you agree that your contributions are licensed under it too.
+NiteFx is licensed under the [Apache License 2.0](https://github.com/nite-net/nite/blob/main/LICENSE). By sending an idea, a prompt or a report, you agree that NiteFx may use it under that license.
