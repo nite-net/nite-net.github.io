@@ -43,7 +43,7 @@
       "_appFaviconPath": "images/favicon-32.png",
       "_appFooter": "NiteFx is licensed under the <a href=\"https://github.com/nite-net/nite/blob/main/LICENSE\">Apache License 2.0</a>. Built with <a href=\"https://dotnet.github.io/docfx/\">DocFX</a>. <a href=\"/docs/privacy.html\">Privacy policy</a>",
       "_enableSearch": true,
-      "_disableContribution": false,
+      "_disableContribution": true,
       "_gitContribute": {
         "repo": "https://github.com/nite-net/nite-net.github.io",
         "branch": "main"
