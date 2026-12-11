@@ -49,6 +49,26 @@ Until your SDK has the fix:
 
   The exclusion is untested against the affected SDK. If the crash still happens, remove it and use the first option.
 
+### `nite watch` reports "error ENC0003: Updating 'attribute' requires restarting the application" in `AssemblyInfo.cs`
+
+While `nite watch` is running, `dotnet watch` reports an error against the generated assembly info file, even though you did not edit it:
+
+```text
+ScreenRec.Server.AssemblyInfo.cs(16,12): error ENC0003: Updating 'attribute' requires restarting the application.
+```
+
+NiteFx does not generate or change assembly attributes, so this is not caused by NiteFx. The .NET SDK writes `obj/<Configuration>/<framework>/<Project>.AssemblyInfo.cs` on every build. Hot reload compares it with the previous build, and an assembly attribute that changed between two builds cannot be applied to a running app. The usual culprit is `AssemblyInformationalVersion`, which the SDK suffixes with the current git commit hash (`1.0.0+<hash>`). After you commit, the hash changes, the next rebuild writes a different attribute value, and hot reload reports ENC0003. A timestamp in an `AssemblyMetadata` attribute causes the same thing. This is a long-standing hot reload limitation, discussed in [dotnet/sdk#36666](https://github.com/dotnet/sdk/issues/36666).
+
+Stopping `nite watch` and starting it again clears the error, because a fresh start rebuilds the app from scratch. To stop it coming back after each commit, keep the commit hash out of the version in the project file:
+
+```xml
+<PropertyGroup>
+  <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+</PropertyGroup>
+```
+
+If you want the hash in release builds, limit the setting to Debug with `Condition="'$(Configuration)' == 'Debug'"`. If the error persists, find the attribute on the line the error names (line 16 in the example) in the generated file. If it comes from a value that changes on every build, such as a build timestamp, make it constant while developing. As a last resort, set `GenerateAssemblyInformationalVersionAttribute` to `false` in Debug.
+
 ## Installing and starting
 
 ### "Package 'x' is not installed. Add it to dependencies in nite.json."
