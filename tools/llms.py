@@ -47,6 +47,9 @@ does not work. In a NiteFx project:
 - Build-time settings come from `import.meta.env.NITE_PUBLIC_*`; `envPrefix` in `nite.json` sets
   other prefixes (projects imported from Vite keep `VITE_`). Per-request values from the server
   come from `NiteOptions.ClientConfig` and `import { config } from "nite:config"`.
+- `nite init` also writes a NiteFx skill to `.agents/skills/nitefx` and a block in `AGENTS.md`;
+  read them. `nite agents update` refreshes them after upgrading NiteFx, and `nite agents check`
+  fails when they are stale.
 - Not supported: `import.meta.glob`, Vite import suffixes (`?raw`, `?url`, `?worker`), Vite,
   Rollup and Babel plugins, and server-side rendering. NiteFx strips types without checking them;
   run `tsc --noEmit` for type errors.

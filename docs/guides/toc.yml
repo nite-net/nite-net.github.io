@@ -14,6 +14,8 @@
       href: renderers.md
     - name: Testing
       href: testing.md
+    - name: Coding agents
+      href: coding-agents.md
 - name: Packages
   items:
     - name: Packages and the lockfile

@@ -16,6 +16,8 @@ description: Every NiteFx command, its arguments, options and aliases.
 | [`nite update`](#nite-update) | `up` | Check for and apply package updates |
 | [`nite build`](#nite-build) | | Production build into `wwwroot/_nite` |
 | [`nite watch`](#nite-watch) | | `dotnet watch` with NiteFx handling the browser |
+| [`nite agents`](#nite-agents) | | Set up coding agents with a NiteFx skill |
+| [`nite prompt`](#nite-prompt) | | Print a prompt for a coding agent |
 | [`nite config`](#nite-config) | | Show or change settings |
 | [`nite cache`](#nite-cache) | | Manage the download cache |
 | [`nite version`](#nite-version) | `--version` | Show versions |
@@ -53,6 +55,7 @@ nite init [DIRECTORY] [OPTIONS]
 | `--dry-run` | With `--from`: show what would be imported and write nothing. |
 | `--force` | Create the project in a folder that already has files. Existing files are never overwritten. |
 | `--no-install` | Skip installing packages. |
+| `--no-agents` | Skip the coding-agent files (`.agents/skills`, `AGENTS.md`, `CLAUDE.md`). Run [`nite agents init`](#nite-agents) later to add them. |
 | `--nite-source <PATH>` | Reference a NiteFx source checkout instead of the `Nite` NuGet package. |
 | `--verbose` | Show debug output. |
 
@@ -184,6 +187,49 @@ Everything after `--` goes to `dotnet watch`. The variables `nite watch` sets, a
 nite watch
 nite watch --browser-refresh
 nite watch -- --launch-profile https
+```
+
+## nite agents
+
+Set up coding agents (Claude Code, Codex, Cursor and others) with a skill that describes how to use NiteFx. The skill is part of the `nite` tool, so it always matches the installed version. See [Coding agents](../guides/coding-agents.md) for what it writes and why.
+
+```text
+nite agents init [OPTIONS]
+nite agents update [OPTIONS]
+nite agents check [OPTIONS]
+```
+
+| Command | What it does |
+|---|---|
+| `nite agents init` | Write `.agents/skills/nitefx/`, a marked block in `AGENTS.md`, and a shim for each agent named. Safe to run again. |
+| `nite agents update` | Rewrite the skill and the `AGENTS.md` block for the installed version. Run it after `nite update-self`. |
+| `nite agents check` | Exit with code 1 if the skill or block is missing or from another version. For CI. |
+
+| Option | Meaning |
+|---|---|
+| `--agents <LIST>` | Comma-separated: `claude`, `codex`, `cursor`, `copilot`, `gemini`. Defaults to `claude` for `init`, and to the agents already set up for `update` and `check`. |
+| `--copy` | Copy the skill into `.claude/skills` instead of linking it. This is also the fallback when the link cannot be made, as on Windows without symlinks. |
+| `--dry-run` | Show what would change and write nothing. |
+| `-C`, `--dir <DIRECTORY>` | The project folder. Defaults to the current folder. |
+
+```bash
+nite agents init --dry-run
+nite agents init --agents claude,codex
+nite agents check          # in CI: fails when the skill is out of date
+```
+
+## nite prompt
+
+Print a prompt for a coding agent to stdout, to pipe into the agent.
+
+```text
+nite prompt upgrade --from <VERSION>
+```
+
+`upgrade` prints instructions for moving a project from `VERSION` to the installed NiteFx version: the steps to run, then the changes from each release in between that can affect an app.
+
+```bash
+nite prompt upgrade --from 0.11.0 | claude -p
 ```
 
 ## nite config
