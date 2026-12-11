@@ -7,6 +7,22 @@ description: Install the NiteFx CLI, create a React single-page app or a Razor s
 
 <p class="lead">Install the CLI, create an app, and run it with <code>nite watch</code>. About five minutes, most of it the first package download.</p>
 
+## For the Impatient
+
+Paste this into an AI chat or coding agent (Claude Code, Codex, Cursor and the like) that can run commands. Replace the last line with what you want to build.
+
+```text
+Build me an app with NiteFx (https://nitefx.dev): TypeScript and React inside ASP.NET Core, with no Node.js, npm or Vite.
+
+1. Run `dotnet --version`. NiteFx needs the .NET 10 or .NET 11 SDK. If it is missing, tell me to install it from https://dotnet.microsoft.com/download and stop.
+2. Install the CLI with `dotnet tool install --global Nite.Cli`. If it is already installed, run `dotnet tool update --global Nite.Cli` instead. Then check `nite version`.
+3. Run `nite init my-app` and `cd my-app`. This creates the project, installs its packages and sets up coding-agent files: the NiteFx skill in `.agents/skills/nitefx`, and `AGENTS.md`.
+4. Read `AGENTS.md` and `.agents/skills/nitefx/SKILL.md` before writing any code, and follow them. Never create `package.json` or run `npm`. For anything they do not cover, read https://nitefx.dev/llms.txt.
+5. Run the app with `nite watch` and tell me the URL it prints.
+
+What I want to build: <describe your app here>
+```
+
 ## Requirements
 
 - **The .NET 10 or .NET 11 SDK.** Check with `dotnet --version`. The `nite` tool runs on either, and new projects can target either one.
@@ -46,7 +62,7 @@ Inside such a project, run the CLI the same way (`dotnet run --project <nite>/sr
 
 ## Create an app
 
-`nite init` creates a project in a new folder (or the current one) and installs its packages.
+`nite init` creates a project in a new folder (or the current one) and installs its packages. It also sets the project up for coding agents; see [Coding agents](guides/coding-agents.md), or pass `--no-agents` to skip that.
 
 # [Single-page app](#tab/spa)
 
@@ -156,7 +172,8 @@ See [Importing a project](guides/importing.md).
 
 NiteFx is newer than the training data of most AI models, and it looks enough like Vite that an agent working from memory will reach for `npm install` and `vite.config.ts`. Two things help:
 
-- New projects include an `AGENTS.md`, which most coding agents (Codex, Cursor, GitHub Copilot, Claude Code and others) read on their own. It lists the commands, the project layout and the Vite habits that do not apply. Edit it as the project grows; it is yours. If you also keep a `CLAUDE.md`, Claude Code reads that instead, so put `@AGENTS.md` at its top to include both.
+- New projects include an `AGENTS.md`, which most coding agents (Codex, Cursor, GitHub Copilot, Claude Code and others) read on their own. It lists the commands, the project layout and the Vite habits that do not apply. Edit it as the project grows; it is yours. Claude Code reads `CLAUDE.md` instead, so `nite init` also writes one that contains just `@AGENTS.md`.
+- `nite init` also writes a NiteFx skill to `.agents/skills/nitefx`, with longer notes on hosting, testing and known issues. It ships inside the `nite` tool, so it matches your version. See [Coding agents](guides/coding-agents.md) to add it to an existing project, or to keep it up to date.
 - The docs are published for agents to read: [`/llms.txt`](https://nitefx.dev/llms.txt) is an index, [`/llms-full.txt`](https://nitefx.dev/llms-full.txt) is every page in one file, and every page is also available as Markdown at its URL with `.md` instead of `.html`. Point an agent at them before asking it to work on a NiteFx project.
 
 ## Next steps
