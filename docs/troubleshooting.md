@@ -20,6 +20,35 @@ description: Common problems with NiteFx and how to fix them.
 
 Warnings with a code, such as NITE1002, have their own page in the [log message reference](reference/diagnostics/index.md).
 
+## Known issues
+
+Problems that come from tools NiteFx runs on top of, and that NiteFx cannot fix itself.
+
+### `nite watch` exits with "Unexpected true - file HotReloadMSBuildWorkspace.cs" after you add a file to `wwwroot`
+
+While `nite watch` (which runs `dotnet watch`) is running, adding a new file under `wwwroot/` stops the app, and `dotnet watch` exits with an error like this:
+
+```text
+dotnet watch ⌚ File added: ./wwwroot/favicon.ico
+dotnet watch ❌ An unexpected error occurred: System.InvalidOperationException: Unexpected true - file HotReloadMSBuildWorkspace.cs line 158
+   at Microsoft.CodeAnalysis.ExternalAccess.HotReload.Api.HotReloadMSBuildWorkspace.UpdateFileContentAsync(...)
+```
+
+This is a bug in `dotnet watch`, not in NiteFx. It is tracked as [dotnet/roslyn#84062](https://github.com/dotnet/roslyn/issues/84062) and was reported on SDK 10.0.300 with a plain `dotnet new webapp`. A fix is proposed in [dotnet/roslyn#84063](https://github.com/dotnet/roslyn/pull/84063); check those pages for the SDK release that ships it. Editing or deleting files in `wwwroot`, and adding files outside it, are not affected. It does not reproduce on every SDK build (it did not on 10.0.116).
+
+Until your SDK has the fix:
+
+- Stop `nite watch` before adding files to `wwwroot`, then start it again. Or add the files first and start the watcher afterwards.
+- If you add static files often, exclude `wwwroot` from the files `dotnet watch` tracks. This avoids the crash, but changes to those files are then no longer picked up while watching, so restart after editing them. In the project file:
+
+  ```xml
+  <ItemGroup>
+    <Content Update="wwwroot/**" Watch="false" />
+  </ItemGroup>
+  ```
+
+  The exclusion is untested against the affected SDK. If the crash still happens, remove it and use the first option.
+
 ## Installing and starting
 
 ### "Package 'x' is not installed. Add it to dependencies in nite.json."
