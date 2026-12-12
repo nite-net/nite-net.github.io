@@ -22,16 +22,15 @@ These were planned for 0.9, then for 0.11, which shipped Fast Refresh work inste
 
 - **`nite agents`.** `nite agents init`, `update` and `check` write a NiteFx skill and an `AGENTS.md` block for Claude Code, Codex, Cursor, Copilot and Gemini, and `nite prompt upgrade` prints upgrade instructions for an agent to follow. New projects get it from `nite init`. See [Coding agents](guides/coding-agents.md).
 
-### 0.12.2: assets from object storage
-
-- **Assets from object storage.** `assetBase` serves `/_nite/` from Amazon S3, Azure Blob Storage or Cloudflare R2, and `nite assets push` uploads the build with the right content types and caching.
-
-### 0.12.3: import more apps
+### 0.12.2: import more apps
 
 - **`?raw`, `?url` and `?inline` imports**, and SVGs imported as React components (`?react`, and Create React App's `ReactComponent`), for code coming from Vite.
 
-### 0.12.4: Subresource Integrity
+### 0.12.3: object storage and Subresource Integrity
 
+These two ship together. Integrity hashes are keyed by the final URLs of the files, and `assetBase` decides those URLs, so building them as one release means nothing gets redone.
+
+- **Assets from object storage.** `assetBase` serves `/_nite/` from Amazon S3, Azure Blob Storage or Cloudflare R2, and `nite assets push` uploads the build with the right content types and caching.
 - **Subresource integrity**, on by default. Production scripts, stylesheets and the import map carry `integrity` hashes, so a CDN or proxy that alters a bundle gets it refused by the browser. Pairs with the [Content Security Policy](reference/aspnet.md#content-security-policy) support in 0.8.
 
 ## 0.13: knowing and fixing vulnerable packages
