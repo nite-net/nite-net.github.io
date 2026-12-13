@@ -7,6 +7,24 @@ description: Notable changes in each version of NiteFx.
 
 <p class="lead">Notable changes, newest first. Before 1.0, NiteFx does not follow semantic versioning strictly: a patch release may add a feature that breaks nothing within its minor version. A change that would break the API bumps the minor version instead, and its release notes carry a warning. From 1.0 on, NiteFx follows semantic versioning strictly.</p>
 
+## 0.12.1
+
+### Added
+
+- **`nite agents init`, `update` and `check`.** Sets a repo up for coding agents. `nite agents init` writes a NiteFx skill to `.agents/skills/nitefx/` that always matches the installed version, a marked block in `AGENTS.md` that leaves the rest of the file alone, and, for Claude Code, a `.claude/skills` link and a `CLAUDE.md` that imports `AGENTS.md`. Choose agents with `--agents claude,codex,cursor,copilot,gemini`, copy instead of link with `--copy`, and preview with `--dry-run`. `nite agents update` rewrites everything for the installed version, and `nite agents check` exits 1 when anything is missing or stale, so CI can run it. ([Coding agents](guides/coding-agents.md))
+
+- **`nite prompt upgrade --from <version>`** prints upgrade instructions for your project, ready to pipe into an agent, for example `nite prompt upgrade --from 0.10.0 | claude -p`. ([Upgrading with an agent](guides/coding-agents.md#upgrading-with-an-agent))
+
+- **A prompt for the impatient.** The top of Getting started has a prompt with a Copy button. Paste it into an AI chat or coding agent and it installs NiteFx, creates an app and starts it. ([Getting started](getting-started.md#for-the-impatient))
+
+- **Known issues.** Troubleshooting has a Known issues section, and the agent skill carries the same list. ([Known issues](troubleshooting.md#known-issues))
+
+- **A path base sample.** `samples/Nite.PathBase` runs two NiteFx apps behind one reverse proxy, at `/shop` and `/admin`.
+
+### Changed
+
+- **`nite init` sets up coding agents.** It now runs `nite agents init` for Claude Code. Pass `--no-agents` to skip it. The project templates already include an `AGENTS.md`, so the NiteFx block is added to it.
+
 ## 0.12.0
 
 ### Added
