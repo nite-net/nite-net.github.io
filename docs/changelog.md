@@ -7,7 +7,7 @@ description: Notable changes in each version of NiteFx.
 
 <p class="lead">Notable changes, newest first. Before 1.0, NiteFx does not follow semantic versioning strictly: a patch release may add a feature that breaks nothing within its minor version. A change that would break the API bumps the minor version instead, and its release notes carry a warning. From 1.0 on, NiteFx follows semantic versioning strictly.</p>
 
-## Unreleased
+## 0.12.2
 
 ### Added
 

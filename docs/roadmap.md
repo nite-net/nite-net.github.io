@@ -22,15 +22,15 @@ These were planned for 0.9, then for 0.11, which shipped Fast Refresh work inste
 
 - **`nite agents`.** `nite agents init`, `update` and `check` write a NiteFx skill and an `AGENTS.md` block for Claude Code, Codex, Cursor, Copilot and Gemini, and `nite prompt upgrade` prints upgrade instructions for an agent to follow. New projects get it from `nite init`. See [Coding agents](guides/coding-agents.md).
 
-### Next release: a moon phase starter
+### 0.12.2: a moon phase starter
 
-- **A new starter page.** `nite init` starts as a moon phase page with an API, a typed client and a theme that follows the system, instead of a click counter, and `nite init --empty-app` skips it. The [tutorial](tutorial.md) builds the same page step by step. This is written, and waits for a release number.
+- **A new starter page.** `nite init` starts as a moon phase page with an API, a typed client and a theme that follows the system, instead of a click counter, and `nite init --empty-app` skips it. The [tutorial](tutorial.md) builds the same page step by step.
 
-### 0.12.2: import more apps
+### 0.12.3: import more apps
 
 - **`?raw`, `?url` and `?inline` imports**, and SVGs imported as React components (`?react`, and Create React App's `ReactComponent`), for code coming from Vite.
 
-### 0.12.3: object storage and Subresource Integrity
+### 0.12.4: object storage and Subresource Integrity
 
 These two ship together. Integrity hashes are keyed by the final URLs of the files, and `assetBase` decides those URLs, so building them as one release means nothing gets redone.
 
