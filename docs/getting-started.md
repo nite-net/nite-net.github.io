@@ -74,15 +74,18 @@ cd my-app
 ```text
 my-app/
   my-app.csproj
-  Program.cs              AddNite, UseNite, an /api/hello endpoint, MapNiteSpa
+  Program.cs              AddNite, UseNite, the /api/moon endpoint, MapNiteSpa
+  Moon.cs                 works out the moon's phase for a date
   nite.json               packages and settings for the client
   nite.lock.json          resolved versions (commit it)
   Client/
     index.html            the entry page
     main.tsx              createRoot(...).render(<App />)
-    App.tsx               calls /api/hello and re-fetches on C# changes
-    styles.css
+    App.tsx               the page: a moon for any day this month, from /api/moon
+    Moon.tsx              draws the moon from its position in the lunar cycle
+    styles.css            light-dark() color tokens; follows the system theme
     tsconfig.json
+  wwwroot/moon.webp       the photo of the moon (CC0, by Stephen Rahn)
   node_modules/           installed packages (ignored by git)
 ```
 
@@ -96,18 +99,28 @@ cd my-site
 ```text
 my-site/
   my-site.csproj
-  Program.cs              Razor Pages, AddNite, UseNite
+  Program.cs              Razor Pages, AddNite, UseNite, the /api/moon endpoint
+  Moon.cs                 works out the moon's phase for a date
   nite.json
   Pages/
     _ViewImports.cshtml   @addTagHelper *, Nite
     Shared/_Layout.cshtml <nite-head /> in <head>
-    Index.cshtml          <island name="Counter" props="new { start = 0 }">
+    Index.cshtml          <island name="Moon" props="new { initial = today }">
   Client/
-    islands/Counter.tsx   a React component used as an island
-  wwwroot/site.css
+    islands/Moon.tsx      a React component used as an island
+    MoonDisc.tsx          draws the moon
+  wwwroot/
+    site.css              light-dark() color tokens
+    moon.webp             the photo of the moon (CC0, by Stephen Rahn)
 ```
 
 ---
+
+Both templates start as a moon phase page: the server works out the phase for a date, and React draws it over a photograph. It is an example to learn from and then delete. Pass `--empty-app` to skip it: `App.tsx` returns an empty fragment (or the islands home page is blank), and there is no demo endpoint. The [tutorial](tutorial.md) starts from `--empty-app` and builds the page step by step.
+
+```bash
+nite init my-app --empty-app
+```
 
 > [!TIP]
 > Set your preferred template once with `nite config set init.template islands`.
@@ -123,7 +136,7 @@ dotnet new nite-islands -o my-site     # Razor Pages with islands
 dotnet new nite-spa -o my-app -f net11.0   # target .NET 11 instead of .NET 10
 ```
 
-`nite init` and `dotnet new` write the same files. The difference: `nite init` installs the packages in `nite.json` straight away, while with `dotnet new` the first `nite watch` (or `nite install`) does. You still need the `nite` tool to run and publish the app. Update the templates with `dotnet new update`. One more difference: `nite init` targets the newest framework your SDK can build, while `dotnet new` targets `net10.0` unless you pass `-f net11.0`.
+`nite init` and `dotnet new` write the same files, and `dotnet new` always writes the moon page. The difference: `nite init` installs the packages in `nite.json` straight away, while with `dotnet new` the first `nite watch` (or `nite install`) does. You still need the `nite` tool to run and publish the app. Update the templates with `dotnet new update`. One more difference: `nite init` targets the newest framework your SDK can build, while `dotnet new` targets `net10.0` unless you pass `-f net11.0`.
 
 ## Run it
 
@@ -135,12 +148,12 @@ nite watch
 
 Now try the loop:
 
-1. **Edit `Client/App.tsx`.** Change the heading and save. The page updates in place in about 150 ms. Click the button a few times first: the count survives the edit.
-2. **Edit `Program.cs`.** Change the message `/api/hello` returns and save. Hot reload applies it in the running app and the page re-fetches, still without a reload.
+1. **Edit `Client/App.tsx`.** Change the heading and save. The page updates in place in about 150 ms. Drag the date slider first: it stays where you left it.
+2. **Edit `Moon.cs`.** Rename a phase and save. Hot reload applies it in the running app and the page re-fetches, still without a reload.
 3. **Break something.** Delete a closing brace in `App.tsx`. An overlay shows the error with its location; fixing it clears the overlay.
 4. **Add an endpoint.** Add a new `app.MapGet(...)` line to `Program.cs`. That needs a restart, so `nite watch` restarts the app and the page reloads once it is back (about 10 seconds).
 
-For the Razor template, run `nite watch --browser-refresh` instead, so `dotnet watch` reloads the page when a `.cshtml` file changes. See [Hot reload and nite watch](guides/hot-reload.md).
+For the Razor template, run `nite watch --browser-refresh` instead, so `dotnet watch` reloads the page when a `.cshtml` file changes. There the page refreshes after a C# edit, so the date goes back to today. See [Hot reload and nite watch](guides/hot-reload.md).
 
 ## Add a package
 
