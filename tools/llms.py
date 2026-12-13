@@ -50,6 +50,8 @@ does not work. In a NiteFx project:
 - `nite init` also writes a NiteFx skill to `.agents/skills/nitefx` and a block in `AGENTS.md`;
   read them. `nite agents update` refreshes them after upgrading NiteFx, and `nite agents check`
   fails when they are stale.
+- New projects start as a moon phase demo page (`Moon.cs`, `GET /api/moon`, a React component).
+  Delete it when you start your own app; `nite init --empty-app` skips it.
 - Not supported: `import.meta.glob`, Vite import suffixes (`?raw`, `?url`, `?worker`), Vite,
   Rollup and Babel plugins, and server-side rendering. NiteFx strips types without checking them;
   run `tsc --noEmit` for type errors.

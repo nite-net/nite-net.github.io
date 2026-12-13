@@ -7,6 +7,20 @@ description: Notable changes in each version of NiteFx.
 
 <p class="lead">Notable changes, newest first. Before 1.0, NiteFx does not follow semantic versioning strictly: a patch release may add a feature that breaks nothing within its minor version. A change that would break the API bumps the minor version instead, and its release notes carry a warning. From 1.0 on, NiteFx follows semantic versioning strictly.</p>
 
+## Unreleased
+
+### Added
+
+- **A moon phase starter page.** `nite init` and the `dotnet new` templates now start as a page that shows tonight's moon, instead of a click counter. The server works out the phase (`Moon.cs`, `GET /api/moon?date=yyyy-mm-dd`) and React draws it over a photograph of the moon, shaded by the phase, with a slider for the days around today. In the islands template, `Index.cshtml` works out today's moon on the server and passes it to the island as its props. The page follows the system's light or dark theme with `light-dark()` colors and a `color-scheme` meta tag, so there is no script and no flash. The photo is CC0 by Stephen Rahn, and the page credits it. ([Getting started](getting-started.md#create-an-app))
+
+- **`nite init --empty-app`.** Skips the starter page: `Client/App.tsx` returns an empty fragment (the islands home page is blank), and `Program.cs` has no demo endpoint. The stylesheet and `AGENTS.md` lose the parts that describe the page. Not available with `--from`. ([`nite init`](reference/cli.md#nite-init))
+
+### Changed
+
+- **The tutorial builds Moonwatch**, the moon phase page, in place of the todo app. It starts from `nite init --empty-app`. ([Tutorial](tutorial.md))
+
+- **`nite init --from` no longer adds a demo endpoint.** An imported project gets a `Program.cs` without `/api/hello`; the hint after the import still says where your API goes.
+
 ## 0.12.1
 
 ### Added

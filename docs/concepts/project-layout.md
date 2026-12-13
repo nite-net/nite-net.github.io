@@ -40,10 +40,10 @@ MySite/
   Pages/
     _ViewImports.cshtml      @addTagHelper *, Nite
     Shared/_Layout.cshtml    <nite-head /> inside <head>
-    Index.cshtml             <island name="Counter" ... />
+    Index.cshtml             <island name="Moon" ... />
   Client/
     islands/                 every module here can be an <island> ("islands" in nite.json)
-      Counter.tsx
+      Moon.tsx
       admin/UserTable.tsx    used as <island name="admin/UserTable" />
     lib/                     shared code, not islands
   wwwroot/site.css
